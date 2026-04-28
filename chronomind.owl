@@ -1,0 +1,600 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://test.org/chronomind.owl"
+         xmlns="http://test.org/chronomind.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://test.org/chronomind.owl"/>
+
+<owl:ObjectProperty rdf:about="#evokesEmotion">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#Emotion"/>
+  <owl:inverseOf rdf:resource="#isEmotionEvokedBy"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#isEmotionEvokedBy">
+  <rdfs:domain rdf:resource="#Emotion"/>
+  <rdfs:range rdf:resource="#Event"/>
+  <owl:inverseOf rdf:resource="#evokesEmotion"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#demandsAttention">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#AttentionState"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#occursIn">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#Context"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasActivityType">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#ActivityType"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCognitiveLoad">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#CognitiveLoad"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#resultsInPerceivedDuration">
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="#PerceivedDuration"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#influencedByEmotion">
+  <rdfs:domain rdf:resource="#PerceivedDuration"/>
+  <rdfs:range rdf:resource="#Emotion"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#influencedByAttention">
+  <rdfs:domain rdf:resource="#PerceivedDuration"/>
+  <rdfs:range rdf:resource="#AttentionState"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#influencedByContext">
+  <rdfs:domain rdf:resource="#PerceivedDuration"/>
+  <rdfs:range rdf:resource="#Context"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#influencedByCognitiveLoad">
+  <rdfs:domain rdf:resource="#PerceivedDuration"/>
+  <rdfs:range rdf:resource="#CognitiveLoad"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#actualMinutes">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#perceivedMinutes">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#attentionScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#engagementScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#stressLevel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#uncertaintyScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#perceptionRatio">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Event"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Event">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Emotion">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AttentionState">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Context">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ActivityType">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CognitiveLoad">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PersonState">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ActualDuration">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PerceivedDuration">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AcademicEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EntertainmentEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WaitingEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#WorkEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SocialEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExerciseEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RoutineTask">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Boredom">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Anxiety">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Excitement">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Joy">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Stress">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Curiosity">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Frustration">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Calmness">
+  <rdfs:subClassOf rdf:resource="#Emotion"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LowAttention">
+  <rdfs:subClassOf rdf:resource="#AttentionState"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ModerateAttention">
+  <rdfs:subClassOf rdf:resource="#AttentionState"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HighAttention">
+  <rdfs:subClassOf rdf:resource="#AttentionState"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FlowState">
+  <rdfs:subClassOf rdf:resource="#AttentionState"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Alone">
+  <rdfs:subClassOf rdf:resource="#Context"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Social">
+  <rdfs:subClassOf rdf:resource="#Context"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Noisy">
+  <rdfs:subClassOf rdf:resource="#Context"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Quiet">
+  <rdfs:subClassOf rdf:resource="#Context"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DeadlinePressure">
+  <rdfs:subClassOf rdf:resource="#Context"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RelaxedEnvironment">
+  <rdfs:subClassOf rdf:resource="#Context"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UncertainSituation">
+  <rdfs:subClassOf rdf:resource="#Context"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Passive">
+  <rdfs:subClassOf rdf:resource="#ActivityType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Interactive">
+  <rdfs:subClassOf rdf:resource="#ActivityType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Challenging">
+  <rdfs:subClassOf rdf:resource="#ActivityType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Repetitive">
+  <rdfs:subClassOf rdf:resource="#ActivityType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Creative">
+  <rdfs:subClassOf rdf:resource="#ActivityType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Idle">
+  <rdfs:subClassOf rdf:resource="#ActivityType"/>
+</owl:Class>
+
+<owl:Class rdf:about="#VeryShort">
+  <rdfs:subClassOf rdf:resource="#PerceivedDuration"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Short">
+  <rdfs:subClassOf rdf:resource="#PerceivedDuration"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Normal">
+  <rdfs:subClassOf rdf:resource="#PerceivedDuration"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Long">
+  <rdfs:subClassOf rdf:resource="#PerceivedDuration"/>
+</owl:Class>
+
+<owl:Class rdf:about="#VeryLong">
+  <rdfs:subClassOf rdf:resource="#PerceivedDuration"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FastPerceivedEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SlowPerceivedEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NeutralPerceivedEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#HighlyImmersiveEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StressInducedSlowEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BoredomDrivenLongEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FlowCompressionEvent">
+  <rdfs:subClassOf rdf:resource="#Event"/>
+</owl:Class>
+
+<swrl:Variable rdf:about="urn:swrl#e"/>
+
+<swrl:Variable rdf:about="urn:swrl#emo"/>
+
+<swrl:Variable rdf:about="urn:swrl#att"/>
+
+<swrl:Variable rdf:about="urn:swrl#act"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Event"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hasActivityType"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#act"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Challenging"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#act"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#demandsAttention"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#att"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:ClassAtom>
+                          <swrl:classPredicate rdf:resource="#HighAttention"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#att"/>
+                        </swrl:ClassAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <rdf:Description>
+                          <rdf:first>
+                            <swrl:IndividualPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#evokesEmotion"/>
+                              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                              <swrl:argument2 rdf:resource="urn:swrl#emo"/>
+                            </swrl:IndividualPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <rdf:Description>
+                              <rdf:first>
+                                <swrl:ClassAtom>
+                                  <swrl:classPredicate rdf:resource="#Joy"/>
+                                  <swrl:argument1 rdf:resource="urn:swrl#emo"/>
+                                </swrl:ClassAtom>
+                              </rdf:first>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                          </rdf:rest>
+                        </rdf:Description>
+                      </rdf:rest>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#HighlyImmersiveEvent"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Event"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#demandsAttention"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#att"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#FlowState"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#att"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#FlowCompressionEvent"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Event"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#evokesEmotion"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#emo"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Excitement"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#emo"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#demandsAttention"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#att"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:ClassAtom>
+                          <swrl:classPredicate rdf:resource="#HighAttention"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#att"/>
+                        </swrl:ClassAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#FastPerceivedEvent"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Event"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#evokesEmotion"/>
+              <swrl:argument1 rdf:resource="urn:swrl#e"/>
+              <swrl:argument2 rdf:resource="urn:swrl#emo"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#Boredom"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#emo"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest>
+                <rdf:Description>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#demandsAttention"/>
+                      <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                      <swrl:argument2 rdf:resource="urn:swrl#att"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <rdf:Description>
+                      <rdf:first>
+                        <swrl:ClassAtom>
+                          <swrl:classPredicate rdf:resource="#LowAttention"/>
+                          <swrl:argument1 rdf:resource="urn:swrl#att"/>
+                        </swrl:ClassAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </rdf:Description>
+                  </rdf:rest>
+                </rdf:Description>
+              </rdf:rest>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#BoredomDrivenLongEvent"/>
+          <swrl:argument1 rdf:resource="urn:swrl#e"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+
+</rdf:RDF>
